@@ -1,0 +1,28 @@
+{
+    'name': 'AutoInfo - Currency Rate BOT',
+    'version': '15.0.1.2.0',
+    'category': 'Accounting',
+    'summary': 'Fetch daily currency rates from Bank of Thailand public sources and apply 18:00 cut-off',
+    'author': 'The Auto-Info Co., Ltd.',
+    'license': 'LGPL-3',
+    'depends': [
+        'account',
+        'dtr_exchange_rate',
+        'dtr_sales_exchange_rate',
+        'dtr_purchase_exchange_rate',
+        'sale',
+        'purchase',
+    ],
+    'data': [
+        'security/security.xml',
+        'data/ir_config_parameter.xml',
+        'data/ir_cron.xml',
+        'views/res_config_settings_view.xml',
+        'views/mini_bar_account_move.xml',
+        'views/mini_bar_account_payment.xml',
+        'views/mini_bar_sale_order.xml',
+        'views/mini_bar_purchase_order.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

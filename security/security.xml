@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_autoinfo" model="ir.module.category">
+        <field name="name">AutoInfo</field>
+        <field name="sequence">38</field>
+    </record>
+
+    <record id="group_currency_rate_bar_viewer" model="res.groups">
+        <field name="name">Can View Currency Rate Bar</field>
+        <field name="category_id" ref="autoinfo_currency_rate_bot.module_category_autoinfo" />
+        <field
+            name="comment"
+        >Allows users to view and manually refresh the currency rate mini bar on supported documents.</field>
+    </record>
+</odoo>

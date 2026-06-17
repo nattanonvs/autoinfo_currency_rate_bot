@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="enable_mini_bar" model="ir.config_parameter">
+        <field name="key">autoinfo_currency_rate_bot.enable_mini_bar</field>
+        <field name="value">True</field>
+    </record>
+    <record id="public_xls_url" model="ir.config_parameter">
+        <field name="key">autoinfo_currency_rate_bot.public_xls_url</field>
+        <field name="value">https://www.thaifxrates.net/ER_XLS_EN.xls</field>
+    </record>
+</odoo>
