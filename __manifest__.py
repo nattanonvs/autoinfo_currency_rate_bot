@@ -1,8 +1,8 @@
 {
-    'name': 'AutoInfo - Currency Rate BOT',
-    'version': '15.0.1.2.0',
+    'name': 'AUTO-INFO : Currency Rate Bot',
+    'version': '15.0.1.3.1',
     'category': 'Accounting',
-    'summary': 'Fetch daily currency rates from Bank of Thailand public sources and apply 18:00 cut-off',
+    'summary': 'BOT rate sync, document mini bar, and weekly exchange-rate email capture',
     'author': 'The Auto-Info Co., Ltd.',
     'license': 'LGPL-3',
     'depends': [

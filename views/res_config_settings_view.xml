@@ -12,13 +12,14 @@
                         <span class="o_form_label">BOT Provider</span>
                         <span
                             class="fa fa-lg fa-building-o"
-                            title="Values set here are company-specific."
+                            title="Values set here apply to this database."
                             role="img"
-                            aria-label="Values set here are company-specific."
+                            aria-label="Values set here apply to this database."
                             groups="base.group_multi_company"
                         />
                         <div class="text-muted">
-                            <a href="https://www.bot.or.th/">bot.or.th</a> public exchange rates
+                            <a href="https://www.bot.or.th/th/statistics/exchange-rate.html">bot.or.th</a>
+                            exchange rates and weekly email capture settings
                         </div>
                         <div class="content-group">
                             <div class="row mt16">
@@ -26,7 +27,8 @@
                                 <field name="autoinfo_enable_currency_rate_mini_bar" />
                             </div>
                             <div class="text-muted">
-                                When enabled, only users assigned to the group "Can View Currency Rate Bar" can see and refresh the mini bar.
+                                These values are shared across this database. Users in the
+                                "Can View Currency Rate Bar" group can see and refresh the mini bar.
                             </div>
                             <div class="mt8">
                                 <button
@@ -36,6 +38,111 @@
                                     class="btn-link"
                                     icon="fa-arrow-right"
                                 />
+                            </div>
+                            <div class="mt8">
+                                <button
+                                    name="action_send_bot_rate_email_test"
+                                    type="object"
+                                    string="Send Test Now"
+                                    class="btn-link"
+                                    icon="fa-envelope"
+                                />
+                            </div>
+                            <div class="content-group mt16">
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_source_pdf_url" class="col-lg-4 o_light_label" />
+                                    <field
+                                        name="autoinfo_bot_source_pdf_url"
+                                        placeholder="https://www.thaifxrates.net/ER_PDF_EN.pdf"
+                                    />
+                                </div>
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_capture_page_url" class="col-lg-4 o_light_label" />
+                                    <field name="autoinfo_bot_capture_page_url" class="oe_inline" />
+                                </div>
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_capture_selector" class="col-lg-4 o_light_label" />
+                                    <field name="autoinfo_bot_capture_selector" class="oe_inline" />
+                                </div>
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_capture_chromium_executable_path" class="col-lg-4 o_light_label" />
+                                    <field
+                                        name="autoinfo_bot_capture_chromium_executable_path"
+                                        placeholder="/usr/bin/chromium"
+                                        class="oe_inline"
+                                    />
+                                </div>
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_capture_timeout_seconds" class="col-lg-4 o_light_label" />
+                                    <field name="autoinfo_bot_capture_timeout_seconds" class="oe_inline" />
+                                </div>
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_recipient_emails" class="col-lg-4 o_light_label" />
+                                    <field
+                                        name="autoinfo_bot_recipient_emails"
+                                        placeholder="boss1@example.com,boss2@example.com"
+                                    />
+                                </div>
+                                <div class="content-group mt16">
+                                    <div class="row mt16">
+                                        <label for="autoinfo_bot_mail_schedule_mode" class="col-lg-4 o_light_label" />
+                                        <field name="autoinfo_bot_mail_schedule_mode" />
+                                    </div>
+                                    <div class="row mt16">
+                                        <label for="autoinfo_bot_mail_schedule_start_at" class="col-lg-4 o_light_label" />
+                                        <field name="autoinfo_bot_mail_schedule_start_at" />
+                                    </div>
+                                    <div class="row mt16">
+                                        <label for="autoinfo_bot_mail_schedule_end_at" class="col-lg-4 o_light_label" />
+                                        <field name="autoinfo_bot_mail_schedule_end_at" />
+                                    </div>
+                                    <div
+                                        class="row mt16"
+                                        attrs="{'invisible': [('autoinfo_bot_mail_schedule_mode', '!=', 'repeat')]}"
+                                    >
+                                        <label for="autoinfo_bot_mail_repeat_every" class="col-lg-4 o_light_label" />
+                                        <div>
+                                            <field name="autoinfo_bot_mail_repeat_every" class="oe_inline" />
+                                            <field name="autoinfo_bot_mail_repeat_unit" class="oe_inline ml8" />
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="row mt16"
+                                        attrs="{'invisible': ['|', ('autoinfo_bot_mail_schedule_mode', '!=', 'repeat'), ('autoinfo_bot_mail_repeat_unit', '!=', 'weeks')]}"
+                                    >
+                                        <label for="autoinfo_bot_mail_repeat_weekday" class="col-lg-4 o_light_label" />
+                                        <field name="autoinfo_bot_mail_repeat_weekday" />
+                                    </div>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_use_default_important_currencies" class="col-lg-4 o_light_label" />
+                                    <field name="autoinfo_bot_use_default_important_currencies" class="oe_inline" />
+                                </div>
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_currency_list_override" class="col-lg-4 o_light_label" />
+                                    <field
+                                        name="autoinfo_bot_currency_list_override"
+                                        placeholder="USD,EUR,GBP,JPY,CNY"
+                                    />
+                                </div>
+                            </div>
+                            <div class="content-group mt16">
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_last_fetch_at" class="col-lg-4 o_light_label" />
+                                    <field name="autoinfo_bot_last_fetch_at" readonly="1" />
+                                </div>
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_last_capture_at" class="col-lg-4 o_light_label" />
+                                    <field name="autoinfo_bot_last_capture_at" readonly="1" />
+                                </div>
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_last_send_at" class="col-lg-4 o_light_label" />
+                                    <field name="autoinfo_bot_last_send_at" readonly="1" />
+                                </div>
+                                <div class="row mt16">
+                                    <label for="autoinfo_bot_last_error" class="col-lg-4 o_light_label" />
+                                    <field name="autoinfo_bot_last_error" readonly="1" />
+                                </div>
                             </div>
                         </div>
                     </div>

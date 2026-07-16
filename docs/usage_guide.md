@@ -1,50 +1,108 @@
-# Usage Guide
+# คู่มือการใช้งาน
 
-## Beginner
+## ภาพรวม
 
-Use this module when you need to see a compact foreign-currency-to-THB reference on supported Odoo documents.
+โมดูล `autoinfo_currency_rate_bot` ใช้สำหรับแสดงข้อมูลอัตราแลกเปลี่ยนแบบย่อบนเอกสารที่รองรับใน Odoo เพื่อให้ผู้ใช้เห็นอัตราที่เกี่ยวข้องกับเอกสารนั้นได้รวดเร็วขึ้น โดยอาศัยข้อมูลจาก BOT และตรรกะประกอบจากเอกสารบัญชีที่เกี่ยวข้อง
 
-### What You Will See
+ก่อนใช้งานจริง ควรตรวจสอบว่าโมดูลถูกติดตั้งจาก path ที่ถูกต้อง:
 
-- A mini bar on supported forms
-- The document foreign currency against `THB`
-- The effective rate date
-- The last successful BOT update timestamp
-- A refresh button for authorized users
+```text
+/var/odoo/custom15_autoinfo/autoinfo_currency_rate_bot
+```
 
-### Supported Documents
+## ผู้ใช้จะเห็นอะไรบนหน้าจอ
 
-- Customer invoices and vendor bills
-- Payments
-- Sales orders and quotations
-- Purchase orders and requests based on the purchase form inheritance
+เมื่อโมดูลถูกเปิดใช้งานและผู้ใช้มีสิทธิ์เพียงพอ จะเห็น mini bar ที่แสดงข้อมูลดังนี้:
 
-## Intermediate
+- สกุลเงินของเอกสารเทียบกับ `THB`
+- อัตราแลกเปลี่ยนที่ระบบเลือกมาใช้แสดง
+- วันที่มีผลของอัตรา
+- เวลาที่อัปเดตข้อมูล BOT ล่าสุด
+- ปุ่ม refresh สำหรับผู้ใช้ที่ได้รับสิทธิ์
 
-### How The Effective Rate Is Chosen
+## เอกสารที่รองรับ
 
-1. If related accounting documents define a meaningful exchange rate, the latest accounting update wins.
-2. If accounting documents do not define a usable rate yet, the module falls back to the source document date and currency logic.
-3. If Odoo requests rates for the current day before `18:00` Bangkok time, the previous day rate is used.
+- ใบแจ้งหนี้ลูกค้าและใบแจ้งหนี้เจ้าหนี้
+- เอกสารการชำระเงิน
+- ใบเสนอราคาและใบสั่งขาย
+- ใบสั่งซื้อ และเอกสารซื้อที่สืบทอดมุมมองจาก purchase
 
-### Manual Refresh
+## วิธีที่ระบบเลือกอัตราแลกเปลี่ยน
 
-Users in the dedicated mini-bar group can click the refresh button to trigger a forced BOT rate update for the current company.
+ระบบเลือกอัตราโดยยึดแนวทางดังนี้:
 
-## Admin
+1. หากมีเอกสารบัญชีที่เกี่ยวข้องและมีอัตราแลกเปลี่ยนที่มีความหมาย ระบบจะใช้อัตรานั้นก่อน
+2. หากฝั่งบัญชียังไม่มีอัตราที่ใช้ได้ ระบบจะ fallback ไปใช้ข้อมูลจากวันที่เอกสารและสกุลเงินต้นทาง
+3. หากร้องขออัตราของวันปัจจุบันก่อนเวลา `18:00` ตามเวลา Bangkok ระบบจะใช้อัตราของวันก่อนหน้า
 
-### Required Access Setup
+## การ refresh ข้อมูลด้วยตนเอง
 
-1. Enable the setting `Enable Currency Rate Mini Bar`.
-2. Assign the group `Can View Currency Rate Bar` only to users who should see and refresh the bar.
+ผู้ใช้ที่อยู่ใน group `Can View Currency Rate Bar` สามารถกด refresh เพื่อสั่งดึงอัตรา BOT สำหรับบริษัทปัจจุบันได้ โดยเหมาะสำหรับกรณีที่ต้องการอัปเดตทันทีโดยไม่รอ scheduled action
 
-### Recommended Admin Workflow
+## ขั้นตอนใช้งานสำหรับผู้ใช้งานทั่วไป
 
-1. Keep the mini bar disabled while testing in a new environment.
-2. Enable it only after verifying that DTR exchange-rate dependencies are present.
-3. Use the refresh button or the scheduled action to update rates after the BOT source is available.
+1. เปิดเอกสารที่รองรับ เช่น invoice, vendor bill, quotation, sale order, purchase order หรือ payment
+2. มองหา mini bar อัตราแลกเปลี่ยนในฟอร์มเอกสาร
+3. ตรวจสอบสกุลเงิน วันที่มีผล และอัตราที่ระบบแสดง
+4. หากมีสิทธิ์และจำเป็น ให้กด refresh เพื่ออัปเดตข้อมูลล่าสุดจาก BOT
 
-## Practical Notes
+## ขั้นตอนสำหรับผู้ดูแลระบบ
 
-- The mini bar is intentionally lightweight and does not replace accounting posting logic.
-- The display is informational and follows the accounting-first rule requested for related document chains.
+1. เปิด setting `Enable Currency Rate Mini Bar`
+2. กำหนด group `Can View Currency Rate Bar` ให้เฉพาะผู้ใช้ที่ควรเห็นข้อมูลนี้
+3. ตรวจสอบ scheduled action `BOT Currency Rates Update`
+4. ทดสอบกับเอกสารตัวอย่างอย่างน้อย 1 รายการในแต่ละประเภทที่รองรับ
+
+## การใช้งานส่วนส่งเมล
+
+ผู้ดูแลระบบสามารถใช้ส่วนส่งเมลจาก PDF ทางการของ BOT ได้ที่หน้า `Settings`
+
+1. เปิด `Accounting > Configuration > Settings`
+2. หา block `BOT Provider`
+3. ใส่ `BOT Source PDF URL`
+4. ใส่ `BOT Recipient Emails`
+5. เลือกว่าจะใช้ชุดสกุลเงินเริ่มต้นหรือใส่ `BOT Currency List Override`
+6. กด `Send Test Now`
+7. ตรวจสอบว่าอีเมลถูกส่งและมีไฟล์ PDF แนบไปด้วย
+
+## การใช้งานส่วนตั้งเวลาเมล
+
+1. เปิดหน้า `Settings` เดิม
+2. ตั้ง `Mail Schedule Mode`
+3. ใส่ `Mail Schedule Start At`
+4. ถ้าต้องการหยุดอัตโนมัติ ให้ใส่ `Mail Schedule End At`
+5. ถ้าเลือก `Repeat` ให้ใส่ `Mail Repeat Every`
+6. เลือก `Mail Repeat Unit`
+7. ถ้าเลือก `Week` ให้เลือก `Mail Repeat Weekday`
+8. กด `Save`
+
+## ตัวอย่างการใช้งานจริง
+
+### ตัวอย่างที่ 1 ส่งครั้งเดียว
+
+1. เลือก `Mail Schedule Mode` เป็น `One Time`
+2. ใส่ `Mail Schedule Start At` เป็นเวลาที่ต้องการส่ง
+3. กด `Save`
+4. ระบบจะตั้ง cron ให้รันครั้งเดียว
+
+### ตัวอย่างที่ 2 ส่งทุกสัปดาห์
+
+1. เลือก `Mail Schedule Mode` เป็น `Repeat`
+2. ใส่ `Mail Repeat Every` เป็น `1`
+3. เลือก `Mail Repeat Unit` เป็น `Week`
+4. เลือก `Mail Repeat Weekday`
+5. กด `Save`
+6. ระบบจะส่งตามวันและเวลาที่ตั้งไว้
+
+## แนวทางใช้งานที่แนะนำ
+
+- เริ่มเปิดใช้ในกลุ่มผู้ใช้จำกัดก่อน rollout จริง
+- ตรวจสอบว่า dependency ด้าน exchange rate ของ DTR ติดตั้งครบ
+- ใช้ mini bar เพื่ออ้างอิงข้อมูลประกอบ ไม่ใช้แทนการตรวจสอบรายการบัญชีอย่างเป็นทางการ
+- หากข้อมูลยังไม่อัปเดตตามที่คาด ให้พิจารณาเวลา `18:00` Bangkok ก่อนสรุปว่าเป็นปัญหา
+
+## หมายเหตุสำคัญ
+
+- mini bar ถูกออกแบบให้เบาและไม่รบกวน workflow หลัก
+- การแสดงผลเป็นเชิงข้อมูลประกอบการตัดสินใจ
+- หากองค์กรมี workflow พิเศษ ควรต่อยอดผ่านโมดูลเสริมแทนการแก้ตรรกะหลักโดยตรง

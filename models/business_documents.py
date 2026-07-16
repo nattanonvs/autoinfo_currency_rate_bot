@@ -120,9 +120,13 @@ def _autoinfo_related_source_moves(env, moves):
 def _autoinfo_related_payments(env, moves):
     if not moves:
         return env['account.payment']
-    return env['account.payment'].search(
-        ['|', ('reconciled_invoice_ids', 'in', moves.ids), ('reconciled_bill_ids', 'in', moves.ids)]
+    partials = env['account.partial.reconcile'].search(
+        ['|', ('debit_move_id.move_id', 'in', moves.ids), ('credit_move_id.move_id', 'in', moves.ids)]
     )
+    counterpart_moves = (partials.debit_move_id.move_id | partials.credit_move_id.move_id) - moves
+    if not counterpart_moves:
+        return env['account.payment']
+    return env['account.payment'].search([('move_id', 'in', counterpart_moves.ids)])
 
 
 def _autoinfo_latest_accounting_rate(candidates, currency_getter):
